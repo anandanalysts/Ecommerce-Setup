@@ -1,0 +1,8 @@
+{
+  "name": "Uma General Mart: Premium Organic Groceries",
+  "description": "A serene, slow-food e-commerce experience with an AI culinary concierge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
