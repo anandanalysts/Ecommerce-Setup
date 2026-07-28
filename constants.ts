@@ -145,7 +145,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         "\"To bake slowly is to engage in a quiet rebellion of quality against speed.\""
       ),
       React.createElement("p", { className: "mb-6 text-[#5D5A53]" },
-        "At Aura Market, our hearth loaves are baked with wheat ground on stone mills just hours before mixing. This preserves the wheat germ—the heart of the grain containing healthy fats and vitamins. Every loaf rises with wild starter cultures that have been nurtured for half a century, carrying the scent of the forest floor and fresh air."
+        "At Uma General Mart, our hearth loaves are baked with wheat ground on stone mills just hours before mixing. This preserves the wheat germ—the heart of the grain containing healthy fats and vitamins. Every loaf rises with wild starter cultures that have been nurtured for half a century, carrying the scent of the forest floor and fresh air."
       )
     )
   },
