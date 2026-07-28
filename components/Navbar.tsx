@@ -11,9 +11,10 @@ interface NavbarProps {
   onNavClick: (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => void;
   cartCount: number;
   onOpenCart: () => void;
+  onOpenAccount: () => void;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onNavClick, cartCount, onOpenCart }) => {
+const Navbar: React.FC<NavbarProps> = ({ onNavClick, cartCount, onOpenCart, onOpenAccount }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -70,6 +71,20 @@ const Navbar: React.FC<NavbarProps> = ({ onNavClick, cartCount, onOpenCart }) =>
           {/* Right Actions */}
           <div className={`flex items-center gap-6 z-50 relative transition-colors duration-500 ${textColorClass}`}>
             <button 
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                onOpenAccount();
+              }}
+              className="text-sm font-medium uppercase tracking-widest hover:opacity-60 transition-opacity hidden sm:flex items-center gap-1.5"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+              </svg>
+              Account
+            </button>
+
+            <button 
               onClick={handleCartClick}
               className="text-sm font-medium uppercase tracking-widest hover:opacity-60 transition-opacity hidden sm:block"
             >
@@ -104,8 +119,18 @@ const Navbar: React.FC<NavbarProps> = ({ onNavClick, cartCount, onOpenCart }) =>
             <a href="#about" onClick={(e) => handleLinkClick(e, 'about')} className="hover:opacity-60 transition-opacity">About</a>
             <a href="#journal" onClick={(e) => handleLinkClick(e, 'journal')} className="hover:opacity-60 transition-opacity">Journal</a>
             <button 
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  onOpenAccount();
+                }}
+                className="hover:opacity-60 transition-opacity text-base uppercase tracking-widest font-sans mt-4"
+            >
+                My Account
+            </button>
+            <button 
                 onClick={handleCartClick} 
-                className="hover:opacity-60 transition-opacity text-base uppercase tracking-widest font-sans mt-8"
+                className="hover:opacity-60 transition-opacity text-base uppercase tracking-widest font-sans"
             >
                 Cart ({cartCount})
             </button>

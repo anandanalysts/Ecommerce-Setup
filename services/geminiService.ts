@@ -8,7 +8,7 @@ import { PRODUCTS } from '../constants';
 
 const getSystemInstruction = () => {
   const productContext = PRODUCTS.map(p => 
-    `- ${p.name} ($${p.price}): ${p.description}. Features: ${p.features.join(', ')}`
+    `- ${p.name} (₹${p.price}): ${p.description}. Features: ${p.features.join(', ')}`
   ).join('\n');
 
   return `You are the AI Culinary Concierge for "Uma General Mart", a premium organic, biodynamic, and slow-food grocery boutique. 

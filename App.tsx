@@ -16,6 +16,7 @@ import ProductDetail from './components/ProductDetail';
 import JournalDetail from './components/JournalDetail';
 import CartDrawer from './components/CartDrawer';
 import Checkout from './components/Checkout';
+import UserDashboard from './components/UserDashboard';
 import { Product, JournalArticle, ViewState } from './types';
 
 function App() {
@@ -81,6 +82,10 @@ function App() {
             onNavClick={handleNavClick} 
             cartCount={cartItems.length}
             onOpenCart={() => setIsCartOpen(true)}
+            onOpenAccount={() => {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+              setView({ type: 'account' });
+            }}
         />
       )}
       
@@ -122,6 +127,14 @@ function App() {
             <Checkout 
                 items={cartItems}
                 onBack={() => setView({ type: 'home' })}
+            />
+        )}
+
+        {view.type === 'account' && (
+            <UserDashboard
+                onBack={() => setView({ type: 'home' })}
+                onAddToCart={addToCart}
+                activeTab={view.tab}
             />
         )}
       </main>

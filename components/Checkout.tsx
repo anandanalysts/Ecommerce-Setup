@@ -3,8 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Product } from '../types';
+import { getUserProfile, addOrder } from '../services/userStorage';
 
 interface CheckoutProps {
   items: Product[];
@@ -14,20 +15,23 @@ interface CheckoutProps {
 type PaymentMethod = 'upi_id' | 'upi_qr' | 'cod';
 
 const Checkout: React.FC<CheckoutProps> = ({ items, onBack }) => {
+  const profile = getUserProfile();
+  const defaultAddr = profile.addresses.find(a => a.isDefault) || profile.addresses[0];
+
   const [formData, setFormData] = useState({
-    email: '',
+    email: profile.email || '',
     newsletter: true,
-    firstName: '',
-    lastName: '',
-    address: '',
-    apartment: '',
-    city: '',
-    postalCode: '',
-    upiId: ''
+    firstName: defaultAddr ? defaultAddr.firstName : (profile.name.split(' ')[0] || ''),
+    lastName: defaultAddr ? defaultAddr.lastName : (profile.name.split(' ')[1] || ''),
+    address: defaultAddr ? defaultAddr.address : '',
+    apartment: defaultAddr ? (defaultAddr.apartment || '') : '',
+    city: defaultAddr ? defaultAddr.city : 'Bengaluru',
+    postalCode: defaultAddr ? defaultAddr.postalCode : '',
+    upiId: profile.savedUpiId || ''
   });
 
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('upi_id');
-  const [upiVerified, setUpiVerified] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(profile.defaultPaymentMethod || 'upi_id');
+  const [upiVerified, setUpiVerified] = useState(!!profile.savedUpiId);
   const [isVerifyingUpi, setIsVerifyingUpi] = useState(false);
   const [copiedUpi, setCopiedUpi] = useState(false);
 
@@ -69,9 +73,35 @@ const Checkout: React.FC<CheckoutProps> = ({ items, onBack }) => {
     e.preventDefault();
     setIsSubmitting(true);
 
+    const generatedId = 'UMA-' + Math.floor(100000 + Math.random() * 900000);
+
+    // Group items by ID
+    const groupedItemsMap = new Map<string, { product: Product; quantity: number }>();
+    items.forEach(item => {
+      const existing = groupedItemsMap.get(item.id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        groupedItemsMap.set(item.id, { product: item, quantity: 1 });
+      }
+    });
+
+    const fullAddr = `${formData.address}${formData.apartment ? ', ' + formData.apartment : ''}, ${formData.city} - ${formData.postalCode}`;
+
+    // Record order in storage
+    addOrder({
+      id: generatedId,
+      date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }),
+      items: Array.from(groupedItemsMap.values()),
+      totalAmount: total,
+      paymentMethodLabel: getPaymentMethodLabel(),
+      deliveryAddress: fullAddr,
+      status: 'Processing'
+    });
+
     setTimeout(() => {
       setIsSubmitting(false);
-      setOrderId('UMA-' + Math.floor(100000 + Math.random() * 900000));
+      setOrderId(generatedId);
       setOrderPlaced(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 1200);
