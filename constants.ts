@@ -13,7 +13,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Sun-ripened heritage.',
     description: 'Grown in biodynamic soil and harvested at peak ripeness. Intense, rich flavor with a delicate sun-warmed fragrance.',
     longDescription: 'Our organic heirloom tomatoes are grown in mineral-rich, biodynamic soil on a family farm. Sourced from heritage seeds handed down through generations, these tomatoes are dry-farmed to concentrate their complex natural sugars. Picked carefully at dawn, they arrive at your kitchen with their deep, earthy fragrance fully intact—perfect for a simple caprese salad or rustic gazpacho.',
-    price: 12,
+    price: 120,
     category: 'Produce',
     imageUrl: 'https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -28,7 +28,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Foraged sweetness.',
     description: 'A hand-sorted selection of wild blackberries, mountain raspberries, and woodland blueberries.',
     longDescription: 'Harvested from the shaded margins of pristine ancient forests, our wild berries are completely untouched by pesticides or commercial breeding. These wild berries are naturally lower in water content and significantly higher in flavor density and active antioxidants. They burst with an intensely rich, tart sweetness that cultivated varieties simply cannot match.',
-    price: 16,
+    price: 240,
     category: 'Produce',
     imageUrl: 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -43,7 +43,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Liquid gold.',
     description: 'Single-estate early-harvest extra virgin olive oil. Robust, peppery, with notes of fresh-cut herbs.',
     longDescription: 'Crafted exclusively from early-harvest Koroneiki olives on a high-altitude, solar-powered estate. The olives are cold-pressed within two hours of mechanical harvesting to lock in maximum polyphenols and maintain an exceptionally low acidity level (under 0.2%). Features a vibrant, deep-emerald hue, herbaceous green tomato aromas, and a wonderfully sharp, peppery finish.',
-    price: 42,
+    price: 650,
     category: 'Pantry',
     imageUrl: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -58,7 +58,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Slow fermentation, stone hearth.',
     description: 'Baked daily with stone-ground heirloom flour and a natural 50-year-old sourdough culture.',
     longDescription: 'Our signature loaf is baked in a hand-built stone hearth. We source organic heritage wheat which is stone-ground on-site to preserve natural minerals, vitamins, and oils. Fermented slowly for 36 hours using our native sourdough starter, it boasts a deeply caramelized, bubbly crust, a complex, moist custard-like crumb, and an easily digestible gluten structure.',
-    price: 9,
+    price: 140,
     category: 'Bakery',
     imageUrl: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Pure calm focus.',
     description: 'First-harvest, stone-ground green tea powder from shade-grown leaves in Uji, Japan.',
     longDescription: 'Sourced directly from a multigenerational family farm in the misty hills of Uji, Kyoto. The tea bushes are carefully shade-grown under straw screens for 30 days prior to harvesting, multiplying L-theanine and chlorophyll levels. The finest tencha leaves are hand-sorted, gently de-stemmed, and stone-mill ground to a vibrant jade powder that brews into a sweet, creamy elixir with zero bitterness.',
-    price: 38,
+    price: 850,
     category: 'Beverages',
     imageUrl: 'https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -88,7 +88,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Nectar of the canopy.',
     description: 'Unfiltered, cold-extracted honey harvested from remote organic linden reserves.',
     longDescription: 'Harvested deep within dense linden forests, far from any urban or chemical agricultural influence. This rare raw honey is extracted completely cold without any pasteurization or heat treatment, preserving all original forest pollens, enzymes, and delicate medicinal properties. It presents a beautiful light amber color, an aromatic herbal body, and a clean finish.',
-    price: 24,
+    price: 420,
     category: 'Pantry',
     imageUrl: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -103,7 +103,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Grass-fed, slow churned.',
     description: 'Cultured cream churned slowly to 84% butterfat. Exceptionally creamy with a light, tangy complexity.',
     longDescription: 'Made from the cream of grass-fed heritage cows grazing on nutrient-rich wild pastures. The fresh cream is fermented with active probiotic cultures for 24 hours to develop its signature hazelnut aroma and rich complexity, then churned in small wooden drums. Molded and hand-wrapped, this butter contains 84% butterfat, giving it a silk-smooth mouthfeel and beautiful yellow color.',
-    price: 14,
+    price: 250,
     category: 'Bakery',
     imageUrl: 'https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -117,7 +117,7 @@ export const PRODUCTS: Product[] = [
     tagline: 'Pure botanic tranquility.',
     description: 'An effervescent brew infused with organic lavender, chamomile blossoms, and sweet lemon balm.',
     longDescription: 'Brewed with pure alpine spring water and organic extracts of English lavender, roman chamomile, and lemon balm. This botanical elixir is designed to calm the nervous system and clear the mind. Lightly carbonated and sweetened with a touch of raw agave, it is the perfect non-alcoholic evening ritual or refreshing daytime coolant.',
-    price: 18,
+    price: 180,
     category: 'Beverages',
     imageUrl: 'https://images.unsplash.com/photo-1556881286-fc6915169721?auto=format&fit=crop&q=80&w=1000',
     gallery: [
@@ -145,7 +145,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         "\"To bake slowly is to engage in a quiet rebellion of quality against speed.\""
       ),
       React.createElement("p", { className: "mb-6 text-[#5D5A53]" },
-        "At Aura Market, our hearth loaves are baked with wheat ground on stone mills just hours before mixing. This preserves the wheat germ—the heart of the grain containing healthy fats and vitamins. Every loaf rises with wild starter cultures that have been nurtured for half a century, carrying the scent of the forest floor and fresh air."
+        "At Uma General Mart, our hearth loaves are baked with wheat ground on stone mills just hours before mixing. This preserves the wheat germ—the heart of the grain containing healthy fats and vitamins. Every loaf rises with wild starter cultures that have been nurtured for half a century, carrying the scent of the forest floor and fresh air."
       )
     )
   },
