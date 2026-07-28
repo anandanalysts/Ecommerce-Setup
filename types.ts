@@ -44,4 +44,5 @@ export type ViewState =
   | { type: 'home' }
   | { type: 'product', product: Product }
   | { type: 'journal', article: JournalArticle }
-  | { type: 'checkout' };
+  | { type: 'checkout', notice?: string }
+  | { type: 'confirmation', sessionId: string };
